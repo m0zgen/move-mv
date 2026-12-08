@@ -105,3 +105,21 @@ move-vm.sh $(virsh list --state-shutoff --name | grep Puppet)
   qemu-img rebase -u -b /mnt/dta01/libvirt/images/Debian13-Template.qcow2 /path/to/clone_disk.qcow2
   ```
 - **Dry-run limits:** space checks use apparent file size (`stat -Lc '%s'`), which overestimates sparse `qcow2` copies. ACLs, `immutable` flags, SELinux denials, and `virt-xml` errors can still fail during a real run.
+
+## Notes / Caveats
+
+:::note
+Always ensure that the destination has enough free space and that you have the necessary permissions before moving VMs.
+:::
+
+:::warning
+Tested on Fedora release 44 (Forty Four)
+:::
+
+:::tip
+Ensure that `virt-xml` is installed
+:::
+
+:::info
+No Guarantees: This script has been tested on Fedora release 44 (Forty Four) and may not work as expected on other distributions or versions.
+:::
