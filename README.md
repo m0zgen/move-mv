@@ -108,18 +108,17 @@ move-vm.sh $(virsh list --state-shutoff --name | grep Puppet)
 
 ## Notes / Caveats
 
-:::note
-Always ensure that the destination has enough free space and that you have the necessary permissions before moving VMs.
-:::
+> [!NOTE]
+> Always ensure that the destination has enough free space and that you have the necessary permissions before moving VMs.
 
-:::warning
-Tested on Fedora release 44 (Forty Four)
-:::
+> [!TIP]
+> Ensure that `virt-xml` is installed
 
-:::tip
-Ensure that `virt-xml` is installed
-:::
+> [!IMPORTANT]
+> Tested on Fedora release 44 (Forty Four)
 
-:::info
-No Guarantees: This script has been tested on Fedora release 44 (Forty Four) and may not work as expected on other distributions or versions.
-:::
+> [!WARNING]
+> SELinux not tested completely; issues may arise if SELinux is enforcing.
+
+> [!CAUTION]
+> No Guarantees: This script has been tested on Fedora release 44 (Forty Four) and may not work as expected on other distributions or versions.
